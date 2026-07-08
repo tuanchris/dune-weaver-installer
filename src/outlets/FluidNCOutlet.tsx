@@ -88,14 +88,20 @@ const FluidNCOutletInner = () => {
                     }
                 }
 
-                // Check if this line contains a FluidNC version
-                if (line && line.includes("FluidNC")) {
+                // Check if this line contains a firmware version banner —
+                // "Dune Weaver Firmware v0.1.5" on current builds, or
+                // "FluidNC v0.1.4" on older boards.
+                if (
+                    line &&
+                    (line.includes("Dune Weaver Firmware") ||
+                        line.includes("FluidNC"))
+                ) {
                     console.log(
-                        "FluidNCOutlet: Found line with FluidNC version:",
+                        "FluidNCOutlet: Found line with firmware version:",
                         line
                     );
                     const versionMatch = line.match(
-                        /FluidNC\s+(v[\d.a-zA-Z-]+)/i
+                        /(?:Dune Weaver Firmware|FluidNC)\s+(v[\d.a-zA-Z-]+)/i
                     );
                     if (versionMatch && versionMatch[1]) {
                         const detectedVersion = versionMatch[1];
